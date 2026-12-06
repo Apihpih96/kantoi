@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kantoi! — Semak mesej scam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+SC:wght@500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0a0f3c; --navy2: #121a5c; --red: #cc0001; --gold: #ffcc00; --cream: #fff8e7;
+    --ink: #1a1a2e; --green: #1f9d55; --amber: #f2a900; --jev: #ffcc00; --agent: #ff4d6d; --script: #4dd4c6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--cream); font-family: 'Bricolage Grotesque', 'Noto Sans SC', system-ui, sans-serif;
+    background-color: var(--navy);
+    /* songket-ish lattice in gold */
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(255,204,0,.16) 2px, transparent 3px),
+      repeating-linear-gradient(45deg, rgba(255,204,0,.07) 0 2px, transparent 2px 22px),
+      repeating-linear-gradient(-45deg, rgba(255,204,0,.07) 0 2px, transparent 2px 22px);
+    background-size: 31px 31px, auto, auto;
+    min-height: 100vh;
+  }
+  .jalur { height: 10px; background: repeating-linear-gradient(180deg, var(--red) 0 5px, #fff 5px 10px); }
+  .jalur::after { content: ''; display: block; width: 120px; height: 10px; background: var(--navy2); border-right: 4px solid var(--gold); }
+  header { max-width: 1100px; margin: 0 auto; padding: 28px 20px 8px; display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+  h1 { font-size: clamp(54px, 10vw, 104px); line-height: .85; margin: 0; font-weight: 800; letter-spacing: -3px; color: var(--gold); text-shadow: 5px 5px 0 var(--red); transform: rotate(-2deg); }
+  .tag { font-size: 18px; max-width: 470px; opacity: .92; }
+  .tag b { color: var(--gold); }
+  .mode { margin-left: auto; font-size: 12px; padding: 6px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,.3); }
+  main { max-width: 1100px; margin: 0 auto; padding: 12px 20px 60px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; }
+  @media (max-width: 880px) { main { grid-template-columns: 1fr; } }
+  .panel { background: var(--cream); color: var(--ink); border-radius: 18px; padding: 18px; box-shadow: 8px 8px 0 rgba(0,0,0,.35); position: relative; }
+  .panel h2 { margin: 0 0 10px; font-size: 20px; display: flex; align-items: center; gap: 8px; }
+  .num { background: var(--navy); color: var(--gold); border-radius: 8px; padding: 1px 8px; font-size: 14px; }
+  textarea { width: 100%; min-height: 150px; border: 3px solid var(--navy); border-radius: 12px; padding: 12px; font: 15px/1.45 system-ui, 'Noto Sans SC', sans-serif; resize: vertical; background: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .chip { border: 2px solid var(--navy); background: #fff; color: var(--navy); border-radius: 99px; padding: 4px 10px; font-size: 12px; cursor: pointer; font-family: inherit; }
+  .chip:hover { background: var(--gold); }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button.go { background: var(--red); color: #fff; border: 0; border-radius: 12px; padding: 14px 22px; font: 800 20px 'Bricolage Grotesque', sans-serif; cursor: pointer; box-shadow: 4px 4px 0 var(--navy); }
+  button.go:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--navy); }
+  button.go:disabled { opacity: .6; }
+  .situ { margin-top: 12px; padding: 10px; border: 2px dashed var(--navy); border-radius: 12px; font-size: 14px; }
+  .situ input[type=text], .situ input[type=number] { border: 2px solid var(--navy); border-radius: 8px; padding: 5px 8px; font: inherit; width: 120px; }
+  .situ input.wide { width: 100%; margin-top: 6px; }
+  .verdict { min-height: 230px; overflow: hidden; }
+  .stamp { position: absolute; right: 16px; top: 18px; font-weight: 800; font-size: 46px; padding: 2px 14px; border: 6px solid currentColor; border-radius: 10px; transform: rotate(12deg) scale(3); opacity: 0; letter-spacing: 1px; mix-blend-mode: multiply; }
+  .stamp.on { animation: thunk .45s cubic-bezier(.2,1.6,.4,1) forwards; }
+  @keyframes thunk { to { transform: rotate(12deg) scale(1); opacity: .9; } }
+  .tier { display: inline-block; font-weight: 800; color: #fff; border-radius: 10px; padding: 4px 12px; font-size: 22px; }
+  .meter { height: 14px; border-radius: 99px; background: #e8e1cc; overflow: hidden; margin: 10px 0; }
+  .meter > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--amber), var(--red)); transition: width .8s; }
+  .lang { display: flex; gap: 4px; margin: 8px 0; }
+  .lang button { border: 2px solid var(--navy); background: #fff; border-radius: 8px; padding: 2px 10px; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 13px; }
+  .lang button.on { background: var(--navy); color: var(--gold); }
+  .flags { margin: 8px 0 0; padding-left: 0; list-style: none; font-size: 14px; }
+  .flags li { padding: 4px 0; border-bottom: 1px dotted #c9bfa2; }
+  .flags b { color: var(--red); display: inline-block; width: 38px; }
+  .todo { background: #fff; border-left: 6px solid var(--red); padding: 8px 12px; border-radius: 8px; margin-top: 10px; font-size: 14px; }
+  .wa { background: #e5ddd5; border-radius: 14px; padding: 12px; }
+  .bubble { background: #dcf8c6; border-radius: 10px 10px 2px 10px; padding: 10px 12px; margin: 8px 0 8px auto; max-width: 95%; white-space: pre-wrap; font: 14px/1.45 system-ui, 'Noto Sans SC', sans-serif; box-shadow: 0 1px 1px rgba(0,0,0,.15); }
+  .bubble.pakcik { background: #fff; border-radius: 10px 10px 10px 2px; margin: 8px auto 8px 0; }
+  .small { font-size: 12px; opacity: .75; }
+  .btn2 { border: 2px solid var(--navy); background: var(--gold); border-radius: 8px; padding: 5px 10px; font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; color: var(--navy); display: inline-block; }
+  .route { font-weight: 800; font-size: 22px; padding: 8px 12px; border-radius: 10px; color: #fff; background: var(--navy); display: inline-block; }
+  .route.urgent { background: var(--red); animation: pulse 1s infinite alternate; }
+  @keyframes pulse { to { box-shadow: 0 0 0 8px rgba(204,0,1,.25); } }
+  pre.report { max-height: 220px; overflow: auto; background: #fff; border-radius: 10px; padding: 10px; font-size: 12px; white-space: pre-wrap; }
+  .full { grid-column: 1 / -1; }
+  .lanes { display: grid; gap: 12px; }
+  .lane { background: rgba(10,15,60,.04); border-radius: 12px; padding: 10px; }
+  .lane h3 { margin: 0 0 8px; font-size: 15px; }
+  .nodes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .node { border-radius: 8px; padding: 5px 8px; font-size: 12px; border: 2px solid var(--navy); background: #fff; opacity: 0; transform: translateY(6px); animation: pop .3s forwards; }
+  .node .t { font-weight: 800; display: block; font-size: 10px; letter-spacing: .5px; }
+  .node.SCRIPT { background: #d9f7f3; } .node.DECISION { background: #fff3c2; } .node.AGENT { background: #ffe0e6; }
+  .arrow { color: var(--navy); opacity: .4; }
+  @keyframes pop { to { opacity: 1; transform: none; } }
+  .legend { display: flex; gap: 10px; font-size: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; border: 1px solid var(--navy); vertical-align: -1px; }
+  .lg-s::before { background: #d9f7f3; } .lg-d::before { background: #fff3c2; } .lg-a::before { background: #ffe0e6; }
+  .mock { color: var(--red); font-weight: 700; }
+  footer { text-align: center; font-size: 13px; opacity: .8; padding: 0 20px 30px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="jalur"></div>
+<header>
+  <h1>Kantoi!</h1>
+  <div class="tag">Forward mesej pelik, kami <b>tangkap</b> scammer tu. Scam checker for Malaysian WhatsApp & SMS — <b>BM · English · 中文</b>. Three chained <b>SERV Graph Sharding</b> graphs.</div>
+  <div class="mode" id="mode">…</div>
+</header>
+
+<main>
+  <section class="panel">
+    <h2><span class="num">1</span> Tampal mesej / Paste the message</h2>
+    <textarea id="msg" placeholder="Contoh: [POS MALAYSIA] Bungkusan anda tidak dapat dihantar..."></textarea>
+    <div class="chips" id="chips"></div>
+    <div class="situ">
+      <label><input type="checkbox" id="paid" /> Saya dah transfer duit / I already sent money</label>
+      <span id="paidbox" class="hidden"> — RM <input type="number" id="amt" min="0" /> bank <input type="text" id="bank" placeholder="Maybank" /></span>
+      <br /><label><input type="checkbox" id="cred" /> Saya dah bagi TAC/OTP atau pasang app</label>
+      <input class="wide" type="text" id="what" placeholder="Apa jadi? (optional) e.g. 'dah call balik nombor tu'" />
+      <label class="small"><input type="checkbox" id="balas" checked /> Generate "Balas Pakcik" reply 🧓</label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="go" id="go">SEMAK! 🔍</button>
+      <span class="small" id="status"></span>
+    </div>
+  </section>
+
+  <section class="panel verdict" id="verdict">
+    <h2><span class="num">2</span> Keputusan / Verdict</h2>
+    <div class="stamp" id="stamp">KANTOI!</div>
+    <div id="vbody" class="small">Tampal mesej dan tekan SEMAK. Your message goes to the Kantoi server; in LIVE mode the server also sends it to SERV (AI models) to be checked. Offline mock mode keeps it on this machine.</div>
+  </section>
+
+  <section class="panel" id="lapor">
+    <h2><span class="num">3</span> Lapor — what to do now</h2>
+    <div id="lbody" class="small">Muncul bila mesej mencurigakan. Shows up for suspicious messages.</div>
+  </section>
+
+  <section class="panel" id="kongsi">
+    <h2><span class="num">4</span> Kongsi — warn the family group</h2>
+    <div id="kbody" class="small">Kad amaran BM / EN / 中文 tanpa pautan. Link-free warning card.</div>
+  </section>
+
+  <section class="panel full">
+    <h2><span class="num">⚙</span> Graph Sharding trace</h2>
+    <div class="legend"><span class="lg-s">SCRIPT (code, $0)</span><span class="lg-d">DECISION·JEV (pick from list + confidence)</span><span class="lg-a">AGENT·model (constrained LLM)</span></div>
+    <div class="lanes" id="lanes"><div class="small">Run a check to watch the nodes fire.</div></div>
+    <div class="small" id="totals"></div>
+  </section>
+</main>
+<footer>Dah tertipu? Telefon <b>997</b> (NSRC, 24 jam). Semak akaun & nombor di <b>Semak Mule PDRM</b> — taip sendiri alamatnya. Samples use fake data only.</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v); } for (const k of kids) e.append(k?.nodeType ? k : document.createTextNode(k ?? '')); return e; };
+let lang = 'bm', last = null;
+
+// Everything below renders with textContent / createTextNode only — never innerHTML — because the
+// scam text and the model output are untrusted.
+const getJSON = (u) => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+getJSON('/api/status').then(s => { $('mode').textContent = `${s.mode} · ${s.models.small} / ${s.models.large}`; }).catch(() => { $('mode').textContent = 'server offline?'; });
+getJSON('/api/samples').then(list => {
+  for (const s of list) { const c = el('button', { class: 'chip', title: s.title }, s.title.length > 34 ? s.title.slice(0, 32) + '…' : s.title); c.onclick = () => { $('msg').value = s.text; }; $('chips').append(c); }
+}).catch(() => {});
+let blobUrl = null;
+$('paid').onchange = () => $('paidbox').classList.toggle('hidden', !$('paid').checked);
+
+$('go').onclick = async () => {
+  const message = $('msg').value.trim(); if (!message) return $('msg').focus();
+  const situation = {};
+  if ($('paid').checked) { situation.moneyTransferred = true; if ($('amt').value) situation.amountRM = Number($('amt').value); if ($('bank').value) situation.bankName = $('bank').value; }
+  if ($('cred').checked) situation.sharedCredentials = true;
+  if ($('what').value.trim()) situation.text = $('what').value.trim();
+  $('go').disabled = true; $('status').textContent = 'Sedang semak… running 3 graphs';
+  try {
+    const r = await fetch('/api/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message, situation: Object.keys(situation).length ? situation : null, includeBalas: $('balas').checked }) });
+    last = await r.json().catch(() => ({ error: `HTTP ${r.status}` })); if (!r.ok || last.error) throw new Error(last.error || `HTTP ${r.status}`);
+    render(last); $('status').textContent = `${last.totals.ms} ms`;
+  } catch (e) { $('status').textContent = 'Error: ' + e.message; }
+  finally { $('go').disabled = false; }
+};
+
+function render(r) { renderVerdict(r.scan.card); renderLapor(r.lapor); renderKongsi(r.kongsi); renderTrace(r); }
+
+function renderVerdict(v) {
+  const stamp = $('stamp'); stamp.textContent = v.stamp; stamp.style.color = v.color; stamp.classList.remove('on'); void stamp.offsetWidth; stamp.classList.add('on');
+  const b = $('vbody'); b.className = ''; b.replaceChildren();
+  b.append(el('span', { class: 'tier', style: `background:${v.color}` }, `${v.tierLabel.bm} · ${v.tierLabel.en} · ${v.tierLabel.zh}`));
+  b.append(el('div', { style: 'margin-top:8px;font-weight:700' }, `${v.scamLabel.emoji} ${v.scamLabel[lang === 'zh' ? 'zh' : lang] || v.scamLabel.en}  (Jev conf ${Math.round(v.confidence * 100)}%)`));
+  const m = el('div', { class: 'meter' }, el('i')); b.append(m); requestAnimationFrame(() => m.firstChild.style.width = v.score + '%');
+  b.append(el('div', { class: 'small' }, `Red-flag score ${v.score}/100 (computed by SCRIPT nodes)`));
+  const tabs = el('div', { class: 'lang' });
+  for (const [k, n] of [['bm', 'BM'], ['en', 'EN']]) { const t = el('button', { class: k === lang ? 'on' : '' }, n); t.onclick = () => { lang = k; renderVerdict(v); }; tabs.append(t); }
+  b.append(tabs);
+  const L = lang === 'zh' ? 'en' : lang;
+  b.append(el('div', { style: 'font-size:20px;font-weight:800' }, v.headline[L]), el('div', {}, v.explanation[L]));
+  const todo = el('div', { class: 'todo' }); (v.todo[L] || []).forEach(t => todo.append(el('div', {}, '✔ ' + t))); b.append(todo);
+  const ul = el('ul', { class: 'flags' }); v.redFlags.forEach(f => ul.append(el('li', {}, el('b', {}, '+' + f.pts), f.why))); b.append(ul);
+}
+
+function renderLapor(l) {
+  const b = $('lbody'); b.replaceChildren(); b.className = '';
+  if (!l) { b.className = 'small'; b.textContent = 'Tiada apa nak dilapor — mesej nampak selamat. Nothing to report.'; return; }
+  b.append(el('div', { class: 'route' + (l.route.route === 'CALL_997_NOW' ? ' urgent' : '') }, l.route.route === 'CALL_997_NOW' ? '📞 CALL 997 NOW' : l.route.route.replaceAll('_', ' ')));
+  if (l.route.guardrails.length) b.append(el('div', { class: 'small' }, 'guardrail: ' + l.route.guardrails.join('; ')));
+  const ol = el('ol', { style: 'font-size:14px;padding-left:20px' }); l.steps.bm.forEach((s, i) => ol.append(el('li', {}, s, el('div', { class: 'small' }, l.steps.en[i])))); b.append(ol);
+  if (l.pack.semakMuleChecklist.length) { b.append(el('div', { style: 'font-weight:700' }, 'Semak Mule checklist (semakmule.rmp.gov.my — taip sendiri):')); l.pack.semakMuleChecklist.forEach(x => b.append(el('div', { class: 'small' }, '☐ ' + x))); }
+  const pre = el('pre', { class: 'report' }, l.report);
+  const copy = el('button', { class: 'btn2', style: 'margin-top:8px' }, 'Copy full report 📋'); copy.onclick = () => navigator.clipboard.writeText(l.report).then(() => copy.textContent = 'Copied ✔', () => copy.textContent = 'Copy failed — select & copy manually');
+  if (blobUrl) URL.revokeObjectURL(blobUrl);
+  blobUrl = URL.createObjectURL(new Blob([l.report], { type: 'text/markdown;charset=utf-8' }));
+  const dl = el('a', { class: 'btn2', style: 'margin:8px 0 0 6px', download: 'laporan-kantoi.md', href: blobUrl }, 'Download .md');
+  b.append(copy, dl, pre);
+}
+
+function renderKongsi(k) {
+  const b = $('kbody'); b.replaceChildren(); b.className = '';
+  if (!k) { b.className = 'small'; b.textContent = 'Mesej selamat — tak perlu amaran. No warning needed.'; return; }
+  const wa = el('div', { class: 'wa' });
+  for (const L of ['bm', 'en', 'zh']) wa.append(el('div', { class: 'bubble' }, k.cards[L]));
+  b.append(wa);
+  const share = el('a', { class: 'btn2', style: 'margin-top:8px', target: '_blank', rel: 'noopener', href: 'https://wa.me/?text=' + encodeURIComponent(k.whatsapp) }, 'Share to WhatsApp 💬');
+  const copy = el('button', { class: 'btn2', style: 'margin:8px 0 0 6px' }, 'Copy'); copy.onclick = () => navigator.clipboard.writeText(k.whatsapp).then(() => copy.textContent = 'Copied ✔', () => copy.textContent = 'Copy failed — select & copy manually');
+  b.append(share, copy);
+  if (k.enforcement.removed.length) b.append(el('div', { class: 'small' }, `SCRIPT stripped ${k.enforcement.removed.length} link/number(s) from the AI draft.`));
+  if (k.balas) {
+    b.append(el('h3', { style: 'margin:14px 0 4px' }, 'Balas Pakcik 🧓 (reply to the scammer)'));
+    b.append(el('div', { class: 'wa' }, el('div', { class: 'bubble pakcik' }, k.balas)));
+    const c2 = el('button', { class: 'btn2', style: 'margin-top:6px' }, 'Copy reply'); c2.onclick = () => navigator.clipboard.writeText(k.balas).then(() => c2.textContent = 'Copied ✔', () => c2.textContent = 'Copy failed — select & copy manually');
+    b.append(c2, el('div', { class: 'small' }, k.balasNote));
+  } else if (k.gate && !k.gate.skipped) b.append(el('div', { class: 'small', style: 'margin-top:8px' }, `Jev banter gate: ${k.gate.banter} — no joke reply for this one. Block & report.`));
+}
+
+function renderTrace(r) {
+  const lanes = $('lanes'); lanes.replaceChildren(); let delay = 0;
+  for (const g of ['Kantoi Scan', 'Lapor', 'Kongsi']) {
+    const nodes = r.trace.filter(t => t.graph === g); if (!nodes.length) continue;
+    const lane = el('div', { class: 'lane' }, el('h3', {}, `Graph: ${g}`)); const row = el('div', { class: 'nodes' });
+    nodes.forEach((t, i) => {
+      const kind = t.type.split('·')[0];
+      const n = el('div', { class: `node ${kind}`, style: `animation-delay:${(delay += 0.06).toFixed(2)}s` }, el('span', { class: 't' }, t.type), t.id.replaceAll('_', ' '));
+      if (t.mocked) n.append(el('span', { class: 'mock' }, t.mocked === true ? ' · MOCK' : ' · FALLBACK'));
+      if (i) row.append(el('span', { class: 'arrow' }, '→')); row.append(n);
+    });
+    lane.append(row); lanes.append(lane);
+  }
+  const T = r.totals;
+  $('totals').textContent = `${T.graphs} graphs · ${T.nodes} nodes = ${T.script} script / ${T.decision} decision / ${T.agent} agent · cost $${T.costUSD} · ${r.mode}`;
+}
+</script>
+</body>
+</html>
