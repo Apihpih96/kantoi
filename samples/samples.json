@@ -1,0 +1,79 @@
+[
+  {
+    "id": "parcel-poslaju",
+    "title": "Poslaju 'alamat tidak lengkap' + APK",
+    "expectedType": "PARCEL_COURIER",
+    "expectedTier": "BAHAYA",
+    "text": "[POS MALAYSIA] Bungkusan anda MY88421077 tidak dapat dihantar kerana alamat tidak lengkap. Sila kemaskini alamat dalam masa 24 jam atau bungkusan akan dipulangkan. Caj penghantaran semula RM2.50. Klik pautan: https://poslaju-my.top/track?id=88421077 atau muat turun aplikasi PosTrack.apk"
+  },
+  {
+    "id": "macau-police",
+    "title": "'Pegawai Bukit Aman' Macau scam",
+    "expectedType": "POLICE_MACAU_CALL",
+    "expectedTier": "BAHAYA",
+    "text": "Ini Inspektor Rahman dari Bukit Aman. No IC anda 750812-10-5566 dikaitkan dengan kes pengubahan wang haram. Waran tangkap akan dikeluarkan hari ini. Untuk elak ditangkap, pindahkan semua simpanan ke akaun selamat Maybank 5140 1234 5678 untuk siasatan. JANGAN beritahu sesiapa termasuk keluarga, ini kes RAHSIA. Hubungi segera +855 12 345 678."
+  },
+  {
+    "id": "bank-tac",
+    "title": "Maybank2u TAC phishing (rn→m trick)",
+    "expectedType": "BANK_TAC_PHISHING",
+    "expectedTier": "BAHAYA",
+    "text": "Maybank2u: Your account has been SUSPENDED due to unusual activity. Verify your account immediately at http://rnaybank2u-secure.com/login and enter the TAC sent to your phone to avoid permanent closure within 24 hours."
+  },
+  {
+    "id": "lhdn-refund",
+    "title": "LHDN bayaran balik cukai",
+    "expectedType": "LHDN_GOVERNMENT",
+    "expectedTier": "BAHAYA",
+    "text": "LHDN: Anda layak menerima bayaran balik cukai sebanyak RM1,286.40 bagi tahun taksiran 2025. Sila tuntut sebelum 15/12 di www.lhdn-ezhasil-refund.cc dan masukkan nombor kad bank serta kod pengesahan untuk proses pembayaran segera."
+  },
+  {
+    "id": "job-like-video",
+    "title": "Kerja sambilan 'like video' task scam",
+    "expectedType": "JOB_TASK_SCAM",
+    "expectedTier": "BAHAYA",
+    "text": "Hai! Saya Mira dari Agensi HR Shopee 😊 Kami cari 50 orang untuk kerja sambilan dari rumah. Tugasan mudah: like video TikTok, gaji harian RM150-RM800, komisen terus masuk akaun. Tiada yuran! Berminat? Chat dengan mentor kami di wa.me/601123456789 sekarang, slot terhad hari ini sahaja."
+  },
+  {
+    "id": "crypto-usdt",
+    "title": "USDT 'guaranteed returns' group",
+    "expectedType": "INVESTMENT_CRYPTO",
+    "expectedTier": "BAHAYA",
+    "text": "📈 VIP Signal Group Dato' Lim: Guaranteed returns 30% weekly! Start with only RM500 modal, withdraw anytime. 200+ members already profit. Deposit USDT to our trading platform t.me/DatoLimVIPsignal or bank-in to CIMB 8007 1122 3344 (Global Wealth Venture). Last chance — act now!"
+  },
+  {
+    "id": "love-oilrig",
+    "title": "Oil-rig engineer love scam (gift box stuck)",
+    "expectedType": "LOVE_SCAM",
+    "expectedTier": "BAHAYA",
+    "text": "My dear, I miss you so much 🥺 The gift box I sent you with the gold necklace and USD 50,000 is stuck at KLIA customs. The officer says you must pay clearance fee RM4,800 first, then they release it to you. Please transfer to the agent account Public Bank 6412 3456 7890 today honey, I will pay you back when I finish my contract on the oil rig. Don't tell your family yet, I want it to be a surprise."
+  },
+  {
+    "id": "prize-zh",
+    "title": "中文 抽奖 prize scam",
+    "expectedType": "PRIZE_LUCKY_DRAW",
+    "expectedTier": "BAHAYA",
+    "text": "恭喜您！您的手机号码在Shopee 12.12周年抽奖中获得三等奖 RM8,888 现金和 iPhone。请在24小时内点击链接领取：https://bit.ly/shp1212-hadiah 领奖前需先支付手续费 RM188 到指定账号 Hong Leong 2290 1188 7766。逾期作废，请勿告诉他人。"
+  },
+  {
+    "id": "tng-mixed",
+    "title": "Touch 'n Go eWallet suspension (BM/EN rojak)",
+    "expectedType": "BANK_TAC_PHISHING",
+    "expectedTier": "BAHAYA",
+    "text": "TNG eWallet: Akaun anda akan DISEKAT dalam masa 24 jam kerana eKYC tidak lengkap. Please update immediately at https://tngdigital-ekyc.online/verify and enter your 6-digit PIN number and OTP. Abaikan = akaun dibekukan."
+  },
+  {
+    "id": "legit-tng-official",
+    "title": "LEGIT: Touch 'n Go reload receipt",
+    "expectedType": "LEGIT_NOT_SCAM",
+    "expectedTier": "SELAMAT",
+    "text": "Touch 'n Go eWallet: You have successfully reloaded RM50.00 on 04/12/2026 21:14. Your balance is now RM63.20. Never share your PIN or OTP with anyone. Questions? Visit https://www.tngdigital.com.my/help"
+  },
+  {
+    "id": "legit-family",
+    "title": "LEGIT: family group message",
+    "expectedType": "LEGIT_NOT_SCAM",
+    "expectedTier": "SELAMAT",
+    "text": "Assalamualaikum semua, Mak minta tolong ingatkan kenduri kat rumah Tok Wan hari Sabtu ni pukul 12 tengah hari. Siapa boleh bawa kerusi lebih, roger dalam group ya. Jangan lupa bawa bekas untuk tapau lauk 😄"
+  }
+]
