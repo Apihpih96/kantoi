@@ -1,0 +1,21 @@
+%% Kantoi! — three graphs chained (Scan → Lapor + Kongsi)
+flowchart LR
+    MSG([Forwarded message]) --> SCAN
+    subgraph SCAN["Graph 1 · Kantoi Scan — 9 SCRIPT · 2 JEV · 1 AGENT"]
+      direction TB
+      s["SCRIPT ×7<br/>extract + score"] --> j1{"JEV<br/>scam type"} --> j2{"JEV<br/>risk tier"} --> g["SCRIPT<br/>guardrail"] --> a[["AGENT·gpt-6-luna<br/>explain"]] --> f["SCRIPT<br/>verdict"]
+    end
+    SCAN --> R{"SCRIPT<br/>graph router<br/><i>scam? situation?</i>"}
+    R -->|suspicious, or user paid / shared a code| LAPOR
+    R -->|suspicious| KONGSI
+    R -->|SELAMAT| DONE([Selamat ✓ — stop, $0 extra])
+    subgraph LAPOR["Graph 2 · Lapor — 4 SCRIPT · 1 JEV · 1 AGENT"]
+      direction TB
+      l1["SCRIPT<br/>signals"] --> l2{"JEV<br/>route"} --> l3["SCRIPT<br/>guardrail + evidence"] --> l4[["AGENT·gpt-6-luna<br/>+ shadow agent"]] --> l5["SCRIPT<br/>report"]
+    end
+    subgraph KONGSI["Graph 3 · Kongsi — 4 SCRIPT · 1 JEV · 1 AGENT"]
+      direction TB
+      k1["SCRIPT<br/>sanitize"] --> k2{"JEV<br/>banter gate"} --> k3[["AGENT·gpt-5.4-mini<br/>BM/EN/中文 card"]] --> k4["SCRIPT<br/>strip links, clamp"]
+    end
+    LAPOR --> OUT1([📞 997 / bank / police report])
+    KONGSI --> OUT2([💬 Family WhatsApp warning + Balas Pakcik])

@@ -1,0 +1,25 @@
+%% Graph 1 — Kantoi Scan
+flowchart TD
+    IN([WhatsApp / SMS message]) --> S1
+    S1["SCRIPT<br/>normalize<br/><i>NFKC, strip zero-width</i>"] --> S2
+    S1 --> S3
+    S1 --> S4
+    S1 --> S5
+    S2["SCRIPT<br/>extract_urls_lookalikes<br/><i>typosquats, shorteners</i>"] --> S6
+    S2 --> SA
+    SA["SCRIPT<br/>detect_apk"] --> S6
+    S3["SCRIPT<br/>extract_phones_accounts<br/><i>+60 vs foreign, bank acc, IC</i>"] --> S6
+    S4["SCRIPT<br/>extract_rm_amounts<br/><i>RM / USDT</i>"] --> S6
+    S5["SCRIPT<br/>scan_scare_words_bm_en_zh"] --> S6
+    S6["SCRIPT<br/>red_flag_score<br/><i>0–100 + type prior</i>"] --> D1
+    D1{"DECISION·JEV<br/>decide_scam_type<br/><i>9 fixed options + confidence</i>"} --> D2
+    D2{"DECISION·JEV<br/>decide_risk_tier<br/><i>SELAMAT / HATI_HATI / BAHAYA</i>"} --> G
+    G["SCRIPT<br/>tier_guardrail<br/><i>apk / TAC ask / lookalike / prize+fee / known scam script ⇒ BAHAYA<br/>pay to personal acc ⇒ ≥ HATI_HATI</i>"] --> A1
+    A1[["AGENT·gpt-6-luna<br/>explain_bm_en<br/><i>auntie-level BM + EN</i>"]] --> F
+    F["SCRIPT<br/>format_verdict"] --> OUT([Verdict card → Lapor & Kongsi])
+    classDef script fill:#d9f7f3,stroke:#0a0f3c,color:#0a0f3c
+    classDef jev fill:#fff3c2,stroke:#0a0f3c,color:#0a0f3c
+    classDef agent fill:#ffe0e6,stroke:#cc0001,color:#0a0f3c
+    class S1,S2,SA,S3,S4,S5,S6,G,F script
+    class D1,D2 jev
+    class A1 agent

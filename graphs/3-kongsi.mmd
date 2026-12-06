@@ -1,0 +1,16 @@
+%% Graph 3 — Kongsi
+flowchart TD
+    IN([Scan verdict]) --> S1
+    S1["SCRIPT<br/>sanitize_facts<br/><i>generic flags, zero identifiers</i>"] --> S2
+    S2["SCRIPT<br/>banter_precheck<br/><i>opted in? is it a scam?</i>"] -->|yes| D1
+    S2 -->|no| A1
+    D1{"DECISION·JEV<br/>decide_banter_gate<br/><i>OK_TO_REPLY / DO_NOT_REPLY</i>"} --> A1
+    A1[["AGENT·gpt-5.4-mini<br/>write_warning_card<br/><i>BM / EN / 中文 + Balas Pakcik</i>"]] --> E
+    E["SCRIPT<br/>enforce_length_strip_links<br/><i>no URLs, numbers, IC; ≤420 chars</i>"] --> F
+    F["SCRIPT<br/>format_whatsapp"] --> OUT([Forwardable family-group card])
+    classDef script fill:#d9f7f3,stroke:#0a0f3c,color:#0a0f3c
+    classDef jev fill:#fff3c2,stroke:#0a0f3c,color:#0a0f3c
+    classDef agent fill:#ffe0e6,stroke:#cc0001,color:#0a0f3c
+    class S1,S2,E,F script
+    class D1 jev
+    class A1 agent

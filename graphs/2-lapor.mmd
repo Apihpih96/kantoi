@@ -1,0 +1,15 @@
+%% Graph 2 — Lapor
+flowchart TD
+    IN([Scan verdict + user's situation]) --> S1
+    S1["SCRIPT<br/>situation_signals<br/><i>paid? TAC shared? apk? hours since</i>"] --> D1
+    D1{"DECISION·JEV<br/>decide_route<br/><i>CALL_997_NOW / CALL_BANK_NOW /<br/>REPORT_AND_BLOCK / BLOCK_AND_IGNORE</i>"} --> G
+    G["SCRIPT<br/>route_guardrail<br/><i>money moved ⇒ always 997</i>"] --> S2
+    S2["SCRIPT<br/>build_evidence_pack<br/><i>defanged links, Semak Mule checklist</i>"] --> A1
+    A1[["AGENT·gpt-6-luna + serv_shadow_agent<br/>write_incident_summary<br/><i>BM + EN, numbers verbatim</i>"]] --> F
+    F["SCRIPT<br/>format_report<br/><i>NSRC 997 · bank · police · Semak Mule</i>"] --> OUT([Ready-to-file report .md])
+    classDef script fill:#d9f7f3,stroke:#0a0f3c,color:#0a0f3c
+    classDef jev fill:#fff3c2,stroke:#0a0f3c,color:#0a0f3c
+    classDef agent fill:#ffe0e6,stroke:#cc0001,color:#0a0f3c
+    class S1,G,S2,F script
+    class D1 jev
+    class A1 agent
