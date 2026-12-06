@@ -1,0 +1,20 @@
+{
+  "name": "kantoi",
+  "version": "1.0.0",
+  "description": "Kantoi! — a Malaysian scam-message checker built as three chained SERV Graph Sharding graphs (Scan → Lapor → Kongsi).",
+  "type": "module",
+  "main": "src/pipeline.js",
+  "bin": {
+    "kantoi": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "scan": "node src/cli.js",
+    "samples": "node src/cli.js --samples",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
