@@ -32,9 +32,9 @@ Code where possible, LLM only where needed.
 
 **3/4**
 
-Kantoi! is 3 chained graphs, 24 nodes:
+Kantoi! is 3 chained graphs, 25 nodes:
 
-1️⃣ Scan: 9 Script (lookalike domains like rnaybank2u, +60 vs foreign numbers, RM, .apk, BM/EN/中文 scare words) → 2 Jev → 1 small agent
+1️⃣ Scan: 10 Script (lookalike domains like rnaybank2u, +60 vs foreign numbers, RM, .apk, BM/EN/中文 scare words) → 2 Jev → 1 small agent
 2️⃣ Lapor: Jev routes "call 997 now?"
 3️⃣ Kongsi: bigger model for tone
 
@@ -44,7 +44,7 @@ Kantoi! is 3 chained graphs, 24 nodes:
 
 **4/4**
 
-17 of 24 nodes cost $0. A full run is ≈$0.004 vs ≈$0.04 with everything on a big model.
+18 of 25 nodes cost $0. A full run is ≈$0.004 vs ≈$0.04 with everything on a big model.
 
 Code guardrails always win: money sent → 997, .apk → BAHAYA.
 

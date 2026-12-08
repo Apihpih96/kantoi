@@ -104,7 +104,7 @@ Token counts are estimated from the real prompts and a real sample input (`/4` c
 ```bash
 cd kantoi
 npm install            # no runtime dependencies (Node 18, 20 or 22)
-npm test               # 54 tests, fully offline (incl. adversarial inputs, HTTP server, fake-SERV error paths, regressions)
+npm test               # 57 tests, fully offline (incl. adversarial inputs, HTTP server, fake-SERV error paths, regressions)
 node src/cli.js --samples
 node src/cli.js --sample parcel-poslaju
 node src/cli.js "Tahniah! Anda menang RM5,000. Bayar yuran RM99 ke akaun CIMB 8001 2345 6789"
