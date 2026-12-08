@@ -113,7 +113,7 @@ export function extractUrls(text) {
 }
 
 // ---------- phones & bank accounts ----------
-const NUM_RE = /(?<![\w.])(\+?\d[\d\s-]{6,20}\d)(?![\w])/g;
+const NUM_RE = /(?<![\w.])(\+?\d[\d\s()-]{6,20}\d)(?![\w])/g;
 
 // MyKad: YYMMDD-PB-###G with a real month/day
 const validIcDate = (d) => { const mm = +d.slice(2, 4); const dd = +d.slice(4, 6); return mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31; };
@@ -178,11 +178,12 @@ export function extractNumbers(text) {
 }
 
 // ---------- money ----------
-const RM_RE = /(?:\bRM|\bMYR|令吉)\s?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{1,2}))?\s?(k|juta|mil|million|ribu)?\b/gi;
+const RM_RE = /(?:\bRM|\bMYR|令吉)\s?(\d{1,3}(?:,\d{3})+|\d{1,3}(?:\.\d{3})+(?!\d|[.,]\d)|\d+)(?:\.(\d{1,2}))?\s?(k|juta|mil|million|ribu)?\b/gi;
 export function extractMoney(text) {
   const amounts = [];
   for (const m of text.matchAll(RM_RE)) {
-    let v = parseFloat(`${m[1].replace(/,/g, '')}.${m[2] || 0}`);
+    // "RM12.990": a dot used as the thousands separator (12,990), not RM12
+    let v = parseFloat(`${m[1].replace(/[,.]/g, '')}.${m[2] || 0}`);
     const mult = (m[3] || '').toLowerCase();
     if (mult === 'k' || mult === 'ribu') v *= 1e3;
     if (mult === 'juta' || mult === 'mil' || mult === 'million') v *= 1e6;
@@ -299,7 +300,8 @@ export function redFlagScore(f) {
   if (f.apk.present) add(30, 'Asks you to install an .apk file (common malware that steals SMS/TAC)');
   if (f.urls.some((u) => u.flags.includes('shortener'))) add(10, 'Link hidden behind a URL shortener');
   if (f.urls.some((u) => u.flags.some((x) => x.startsWith('risky-tld')))) add(10, 'Link uses a cheap throwaway domain ending');
-  if (f.urls.some((u) => u.flags.includes('raw-ip') || u.flags.includes('punycode'))) add(15, 'Link uses a raw IP or disguised (punycode) domain');
+  if (f.urls.some((u) => u.flags.includes('raw-ip'))) add(15, 'Link uses a raw IP address instead of a name');
+  if (f.urls.some((u) => u.flags.includes('punycode'))) add(25, 'Link uses a disguised (punycode) domain that can look like a real one');
   if (f.urls.some((u) => u.flags.includes('whatsapp-redirect') || u.flags.includes('telegram-redirect'))) add(6, 'Pushes you to chat on WhatsApp/Telegram with a stranger');
   const foreign = f.numbers.phones.filter((p) => p.region === 'FOREIGN');
   if (foreign.length) add(10, `Foreign phone number: ${foreign.map((p) => `${p.e164} (${p.country})`).join(', ')}`);
