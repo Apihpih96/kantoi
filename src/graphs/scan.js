@@ -122,6 +122,9 @@ export function applyTierGuardrail(f, scamType, tierRaw) {
   const applied = [];
   const hard = f.apk.present || f.lexicon.byCat.credential || f.urls.some((u) => u.flags.some((x) => x.startsWith('lookalike')));
   if (hard && level < 2) { level = 2; applied.push('hard red flag (apk / TAC-OTP-PIN ask / lookalike domain) → BAHAYA'); }
+  // A disguised (punycode) link that asks you to log in / verify is a phishing page, even with no brand match.
+  const punyLogin = f.urls.some((u) => u.flags.includes('punycode')) && /(log ?masuk|log ?in|sign ?in|sahkan|verify|verif|akaun|account|登录|验证)/i.test(f.text);
+  if (punyLogin && level < 2) { level = 2; applied.push('disguised (punycode) link + login/verify ask → BAHAYA'); }
   if (f.score.score >= 75 && level < 2) { level = 2; applied.push('rule score ≥ 75 → BAHAYA'); }
   if (f.score.score >= 25 && level < 1) { level = 1; applied.push('rule score ≥ 25 → at least HATI_HATI'); }
   const payToAccount = f.numbers.accounts.length > 0 && (f.money.maxRM > 0 || f.lexicon.byCat.money);

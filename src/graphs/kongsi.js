@@ -65,7 +65,7 @@ const LINK_RE = new RegExp(String.raw`\b((?:https?:\/\/|www\.)\S+|[a-z0-9-]+(?:\
 const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9-]+(?:\[?\.\]?[a-z0-9-]+)+/gi;
 const PII_RES = [
   /\b\d{6}-\d{2}-\d{4}\b/g, // MyKad IC
-  /\+?\d[\d\s-]{6,}\d/g, // phone / account numbers (7+ digits)
+  /\+?\d[\d\s()-]{6,}\d/g, // phone / account numbers (7+ digits)
 ];
 export function stripUnsafe(text) {
   let out = String(text || '');
