@@ -178,3 +178,31 @@ test('known-scam-script guardrail: still fires on the real scripts (job task, lo
     assert.ok(!w.guardrails.some((x) => /known scam script/.test(x)), id);
   }
 });
+
+// ---------- 2026-12-08 fixes ----------
+const { extractMoney, extractNumbers } = await import('../src/lib/extract.js');
+
+test('punycode: a disguised login link is never SELAMAT, and with a login ask it is BAHAYA', async () => {
+  const msg = 'Sila log masuk di https://xn--80ak6aa92e.com untuk sahkan akaun anda';
+  assert.equal(guardOnSelamat(msg).risk_tier, 'BAHAYA');
+  assert.notEqual(await tierOf(msg), 'SELAMAT');
+  assert.ok(extractAll('Tengok ni http://xn--pple-43d.com').score.score >= 25);
+});
+
+test('phones: +1 (415) 555-0100 style numbers with brackets are detected', () => {
+  const p = extractNumbers('Hi dear, call me at +1 (415) 555-0100 for the job').phones;
+  assert.equal(p.length, 1);
+  assert.equal(p[0].e164, '+14155550100');
+  assert.equal(p[0].region, 'FOREIGN');
+  assert.equal(extractNumbers('Hubungi (03) 2612 6000').phones[0]?.e164, '+60326126000');
+  assert.ok(!stripUnsafe('Call +1 (415) 555-0100 now').text.includes('555'));
+});
+
+test('money: RM12.990 is twelve thousand, RM1.50 is still one fifty', () => {
+  const v = (t) => extractMoney(t).amounts.map((a) => a.valueRM);
+  assert.deepEqual(v('Bayar RM12.990 sekarang'), [12990]);
+  assert.deepEqual(v('RM12.990.'), [12990]);
+  assert.deepEqual(v('RM1.50 sahaja'), [1.5]);
+  assert.deepEqual(v('RM2.50 di http://x.top'), [2.5]);
+  assert.deepEqual(v('RM12,990.00'), [12990]);
+});
